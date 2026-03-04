@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Registration Form</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#4e73df,#1cc88a);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+}
+
+.container{
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    width:350px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.input-group{
+    margin-bottom:15px;
+}
+
+label{
+    font-weight:bold;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border-radius:5px;
+    border:1px solid #ccc;
+    font-size:14px;
+}
+
+input::placeholder{
+    color:#999;
+}
+
+input:focus{
+    border-color:#4e73df;
+    outline:none;
+}
+
+.error{
+    color:red;
+    font-size:13px;
+}
+
+.success{
+    color:green;
+    text-align:center;
+    margin-top:10px;
+    font-weight:bold;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:#4e73df;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#2e59d9;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>User Registration Form</h2>
+
+    <form id="registrationForm">
+
+        <div class="input-group">
+            <label>Full Name</label>
+            <input type="text" id="name" placeholder="Enter your full name">
+            <div class="error" id="nameError"></div>
+        </div>
+
+        <div class="input-group">
+            <label>Email</label>
+            <input type="text" id="email" placeholder="Enter your email">
+            <div class="error" id="emailError"></div>
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" id="password" placeholder="Enter your password">
+            <div class="error" id="passwordError"></div>
+        </div>
+
+        <button type="submit">Register</button>
+
+        <div class="success" id="successMessage"></div>
+
+    </form>
+</div>
+
+<script>
+
+document.getElementById("registrationForm").addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("password").value.trim();
+
+    let nameError = document.getElementById("nameError");
+    let emailError = document.getElementById("emailError");
+    let passwordError = document.getElementById("passwordError");
+    let successMessage = document.getElementById("successMessage");
+
+    nameError.textContent = "";
+    emailError.textContent = "";
+    passwordError.textContent = "";
+    successMessage.textContent = "";
+
+    let isValid = true;
+
+    if(name === ""){
+        nameError.textContent = "Full name is required";
+        isValid = false;
+    }
+
+    if(email === ""){
+        emailError.textContent = "Email is required";
+        isValid = false;
+    }
+
+    if(password === ""){
+        passwordError.textContent = "Password is required";
+        isValid = false;
+    }
+
+    let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+    if(email !== "" && !email.match(emailPattern)){
+        emailError.textContent = "Enter a valid email address";
+        isValid = false;
+    }
+
+    if(password !== "" && password.length < 6){
+        passwordError.textContent = "Password must be at least 6 characters";
+        isValid = false;
+    }
+
+    if(isValid){
+        successMessage.textContent = "Registration Successful!";
+    }
+
+});
+
+</script>
+
+</body>
+</html>
